@@ -31,7 +31,7 @@ export default function Services() {
             <span className="service-number">{service.number}</span>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
-            <a href="#contact" aria-label={`Ask about ${service.title}`}><ArrowIcon diagonal /></a>
+            <a href="/contact/#contact" aria-label={`Ask about ${service.title}`}><ArrowIcon diagonal /></a>
           </article>
         ))}
       </div>

@@ -7,15 +7,15 @@ const strengths = [
   { icon: '✦', title: 'Always learning', description: 'Curious about what the web can do.' },
 ]
 
-export default function About() {
+export default function About({ content }) {
   return (
     <section className="about section-wrap section-pad" id="about">
       <div className="about-copy">
         <span className="section-kicker">A LITTLE ABOUT ME</span>
-        <h2>I&apos;m passionate about<br />creating <span>digital solutions.</span></h2>
-        <p>I&apos;m Reginald Gideon Sowah, the developer behind CodeWithGhost. I enjoy turning ideas into useful, clear, and engaging experiences on the web.</p>
+        <h2>{content.aboutHeading}</h2>
+        <p>{content.aboutDescription}</p>
         <p>I care about details, keep the people using the product in mind, and bring a thoughtful approach to every project.</p>
-        <a className="button button-outline about-button" href="#contact">Let&apos;s work together <ArrowIcon diagonal /></a>
+        <a className="button button-outline about-button" href="/contact/#contact">Let&apos;s work together <ArrowIcon diagonal /></a>
       </div>
       <div className="about-points">
         {strengths.map((strength) => (

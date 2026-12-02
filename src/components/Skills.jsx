@@ -1,15 +1,4 @@
-const skills = [
-  { name: 'HTML5', icon: '5' },
-  { name: 'CSS3', icon: '3' },
-  { name: 'JavaScript', icon: 'JS' },
-  { name: 'React', icon: '⚛' },
-  { name: 'Vite', icon: 'V' },
-  { name: 'Node.js', icon: 'N' },
-  { name: 'Git', icon: '◆' },
-  { name: 'Responsive design', icon: '↔' },
-]
-
-export default function Skills() {
+export default function Skills({ skills }) {
   return (
     <section className="skills section-pad" id="skills">
       <div className="section-wrap">
@@ -20,9 +9,9 @@ export default function Skills() {
         </div>
         <div className="skills-grid">
           {skills.map((skill, index) => (
-            <div className="skill-item" key={skill.name}>
-              <span className={`skill-icon skill-icon-${index}`}>{skill.icon}</span>
-              <span>{skill.name}</span>
+          <div className="skill-item" key={skill}>
+            <span className={`skill-icon skill-icon-${index}`}>{skill.slice(0, 2).toUpperCase()}</span>
+            <span>{skill}</span>
               <span className="skill-arrow" aria-hidden="true">↗</span>
             </div>
           ))}

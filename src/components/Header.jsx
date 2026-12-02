@@ -2,48 +2,21 @@ import { useEffect, useState } from 'react'
 import ArrowIcon from './ArrowIcon.jsx'
 
 const navigation = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'services', label: 'Services' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { path: '/', label: 'Home' },
+  { path: '/about/', label: 'About' },
+  { path: '/work/', label: 'Work' },
+  { path: '/blog/', label: 'Blog' },
+  { path: '/contact/', label: 'Contact' },
 ]
 
-export default function Header() {
+function getCurrentPath() {
+  const path = window.location.pathname.replace(/\/+$/, '')
+  return path ? `${path}/` : '/'
+}
+
+export default function Header({ siteName }) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState(
-    () => window.location.hash.slice(1) || 'home',
-  )
-
-  useEffect(() => {
-    const sections = navigation
-      .map(({ id }) => document.getElementById(id))
-      .filter(Boolean)
-
-    let animationFrame = 0
-
-    function updateActiveSection() {
-      cancelAnimationFrame(animationFrame)
-      animationFrame = requestAnimationFrame(() => {
-        const currentSection = sections
-          .filter((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.38)
-          .pop()
-
-        setActiveSection(currentSection?.id ?? 'home')
-      })
-    }
-
-    window.addEventListener('scroll', updateActiveSection, { passive: true })
-    window.addEventListener('resize', updateActiveSection)
-    updateActiveSection()
-
-    return () => {
-      cancelAnimationFrame(animationFrame)
-      window.removeEventListener('scroll', updateActiveSection)
-      window.removeEventListener('resize', updateActiveSection)
-    }
-  }, [])
+  const currentPath = getCurrentPath()
 
   useEffect(() => {
     if (!menuOpen) {
@@ -66,9 +39,9 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#home" onClick={closeMenu} aria-label="CodeWithGhost home">
+      <a className="brand" href="/" onClick={closeMenu} aria-label={`${siteName} home`}>
         <span className="brand-mark">&lt;/&gt;</span>
-        <span>CodeWithGhost</span>
+        <span>{siteName}</span>
       </a>
       <button
         className="menu-toggle"
@@ -86,18 +59,18 @@ export default function Header() {
         id="primary-navigation"
         aria-label="Main navigation"
       >
-        {navigation.map(({ id, label }) => (
+        {navigation.map(({ path, label }) => (
           <a
-            className={activeSection === id ? 'is-active' : undefined}
-            href={`#${id}`}
-            key={id}
-            aria-current={activeSection === id ? 'location' : undefined}
+            className={currentPath === path ? 'is-active' : undefined}
+            href={path}
+            key={path}
+            aria-current={currentPath === path ? 'page' : undefined}
             onClick={closeMenu}
           >
             {label}
           </a>
         ))}
-        <a className="nav-cta" href="#contact" onClick={closeMenu}>
+        <a className="nav-cta" href="/contact/#contact" onClick={closeMenu}>
           Hire me <ArrowIcon diagonal />
         </a>
       </nav>

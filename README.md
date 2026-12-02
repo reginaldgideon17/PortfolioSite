@@ -1,17 +1,51 @@
-# React + Vite
+# CodeWithGhost portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite portfolio with a Supabase-powered admin area for editing site text, featured projects, project images, blog posts, and skills.
 
-Currently, two official plugins are available:
+## Pages
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Home** — introduction
+- **About** — biography and skills
+- **Work** — services and featured projects
+- **Blog** — standalone writing page
+- **Contact** — contact details and form
 
-## React Compiler
+Each page has its own URL and build entry, so direct navigation and refreshes work on static hosting.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the Oxlint configuration
+```sh
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# PortfolioSite
+The public portfolio works with the bundled starter content before Supabase is configured.
+
+## Configure the admin dashboard
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run [`supabase/schema.sql`](./supabase/schema.sql). It creates the content table and public `portfolio-media` image bucket. If you already ran an earlier version, run the updated script again.
+3. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` using the project URL and publishable key from Supabase project settings. The app also accepts the legacy `VITE_SUPABASE_ANON_KEY` variable.
+4. In Supabase Authentication, create your own email/password user. Disable public sign-ups if you do not want others creating accounts.
+5. Grant your account the trusted admin role in the SQL Editor. Replace the email before running this statement:
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+   where email = 'you@example.com';
+   ```
+
+6. Restart Vite after changing environment variables, then visit `/admin` and sign in.
+
+Only a public anon or publishable key belongs in the Vite environment. Never put a Supabase service-role key in the browser or commit it to the repository. The table's row-level security policies allow public reads but restrict writes to signed-in users whose trusted `app_metadata.role` is `admin`; user-editable metadata is not used for authorization.
+
+The admin can import public GitHub repository details by URL. Import uses GitHub's unauthenticated API, so it is subject to GitHub's public API rate limits. Review the imported fields and add a live demo URL if applicable before publishing.
+
+Admins can upload JPG, PNG, WebP, GIF, or AVIF project images and blog cover images up to 5 MB. Uploaded images are publicly readable; uploads and deletion are limited by Storage policies to accounts with the trusted admin role.
+
+## Checks
+
+```sh
+npm run lint
+npm run build
+```

@@ -1,17 +1,17 @@
 import ArrowIcon from './ArrowIcon.jsx'
 import SocialLinks from './SocialLinks.jsx'
 
-function ContactForm() {
+function ContactForm({ email }) {
   function handleSubmit(event) {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
     const name = formData.get('name')
-    const email = formData.get('email')
+    const senderEmail = formData.get('email')
     const message = formData.get('message')
     const subject = `Project enquiry from ${name}`
-    const body = `Hi Reginald,\n\n${message}\n\nYou can reach me at ${email}.`
+    const body = `Hi Reginald,\n\n${message}\n\nYou can reach me at ${senderEmail}.`
 
-    window.location.href = `mailto:reginaldgideon17@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   return (
@@ -28,7 +28,7 @@ function ContactForm() {
   )
 }
 
-export default function Contact() {
+export default function Contact({ email }) {
   return (
     <section className="contact section-pad" id="contact">
       <div className="section-wrap contact-inner">
@@ -36,10 +36,10 @@ export default function Contact() {
           <span className="section-kicker">LET&apos;S WORK TOGETHER</span>
           <h2>Have a project<br /><span>in mind?</span></h2>
           <p>I&apos;m always open to discussing new projects and opportunities. Tell me what you have in mind and let&apos;s make something great.</p>
-          <a className="contact-email" href="mailto:reginaldgideon17@gmail.com"><span aria-hidden="true">✉</span> reginaldgideon17@gmail.com <ArrowIcon diagonal /></a>
+          <a className="contact-email" href={`mailto:${email}`}><span aria-hidden="true">✉</span> {email} <ArrowIcon diagonal /></a>
           <SocialLinks />
         </div>
-        <ContactForm />
+        <ContactForm email={email} />
       </div>
     </section>
   )

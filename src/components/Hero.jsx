@@ -9,16 +9,16 @@ const technologies = [
   { label: '◆', name: 'Git', className: 'git-badge' },
 ]
 
-export default function Hero() {
+export default function Hero({ content }) {
   return (
     <section className="hero section-wrap" id="home">
       <div className="hero-copy">
         <span className="eyebrow">I&apos;M A SOFTWARE DEVELOPER</span>
-        <h1>Hi, I&apos;m <span>Ghost</span><br /><span className="hero-headline-line">I build things for the web.</span></h1>
-        <p>I create thoughtful digital experiences with modern web technologies — from a first idea to a website people love using.</p>
+        <h1>Hi, I&apos;m <span>{content.heroName}</span><br /><span className="hero-headline-line">{content.heroHeadline}</span></h1>
+        <p>{content.heroDescription}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#projects">View my work <ArrowIcon diagonal /></a>
-          <a className="button button-outline" href="#contact">Get in touch</a>
+          <a className="button button-primary" href="/work/#projects">View my work <ArrowIcon diagonal /></a>
+          <a className="button button-outline" href="/contact/#contact">Get in touch</a>
         </div>
         <div className="tech-strip">
           <span className="micro-label">TOOLS I WORK WITH</span>
@@ -41,7 +41,7 @@ export default function Hero() {
         <div className="hero-glow" />
         <div className="hero-orbit orbit-a" />
         <div className="hero-orbit orbit-b" />
-        <div className="code-float"><span><i /> Code</span><pre><b>const</b> developer = {'{'}<br />&nbsp; name: <em>&apos;Ghost&apos;</em>,<br />&nbsp; focus: <em>&apos;the web&apos;</em>,<br />&nbsp; builds: <em>&apos;good things&apos;</em><br />{'}'}</pre></div>
+        <div className="code-float"><span><i /> Code</span><pre><b>const</b> developer = {'{'}<br />&nbsp; name: <em>&apos;{content.heroName}&apos;</em>,<br />&nbsp; focus: <em>&apos;the web&apos;</em>,<br />&nbsp; builds: <em>&apos;good things&apos;</em><br />{'}'}</pre></div>
         <div className="terminal-float"><span><i /><i /><i /></span><b>&lt; / &gt;</b></div>
         <div className="screen">
           <div className="screen-top"><span /><span /><span /><small>codewithghost.dev</small><b>↗</b></div>
