@@ -59,14 +59,13 @@ function SetupRequired() {
       <div className="admin-login-card">
         <span className="admin-eyebrow">ONE-TIME SETUP</span>
         <h1>Connect Supabase.</h1>
-        <p>The admin dashboard needs your Supabase project URL and public anon or publishable key to load and publish website content.</p>
+        <p>This deployment does not have the Supabase environment variables. Local <code>.env.local</code> values are not included when you deploy.</p>
         <ol className="admin-setup-list">
           <li>Create a Supabase project and run <code>supabase/schema.sql</code> in its SQL Editor to set up content and image storage.</li>
-          <li>Copy <code>.env.example</code> to <code>.env.local</code> and fill in the project URL and anon or publishable key.</li>
+          <li>In Vercel, open <strong>Project Settings → Environment Variables</strong>. Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> using your Supabase project values. Enable them for Preview and Production. For local development, put these values in <code>.env.local</code>.</li>
           <li>Create your admin user and set its trusted <code>app_metadata.role</code> to <code>admin</code>.</li>
-          <li>Restart the development server and open <code>/admin</code>.</li>
+          <li>Redeploy the Vercel project so the variables are included in the build, then open <code>/admin</code> again.</li>
         </ol>
-        <a className="admin-back-link" href="/">Return to the public site</a>
       </div>
     </main>
   )

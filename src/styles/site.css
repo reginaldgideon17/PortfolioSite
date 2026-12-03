@@ -8,6 +8,16 @@
   padding-bottom: 90px;
 }
 
+.portfolio-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  color: #aeb1c1;
+  font-size: 13px;
+  text-align: center;
+}
+
 .site-header {
   position: sticky;
   z-index: 20;

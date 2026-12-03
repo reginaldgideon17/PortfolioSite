@@ -39,6 +39,10 @@ The public portfolio works with the bundled starter content before Supabase is c
 
 Only a public anon or publishable key belongs in the Vite environment. Never put a Supabase service-role key in the browser or commit it to the repository. The table's row-level security policies allow public reads but restrict writes to signed-in users whose trusted `app_metadata.role` is `admin`; user-editable metadata is not used for authorization.
 
+### Deploying with Vercel
+
+The local `.env.local` file is ignored by Git and is not included in deployments. In Vercel, open **Project Settings → Environment Variables** and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for both Preview and Production. Redeploy after saving the variables; Vite embeds them at build time.
+
 The admin can import public GitHub repository details by URL. Import uses GitHub's unauthenticated API, so it is subject to GitHub's public API rate limits. Review the imported fields and add a live demo URL if applicable before publishing.
 
 Admins can upload JPG, PNG, WebP, GIF, or AVIF project images and blog cover images up to 5 MB. Uploaded images are publicly readable; uploads and deletion are limited by Storage policies to accounts with the trusted admin role.
